@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shariah-Compliant Financial Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .bismillah {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            direction: rtl;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .title {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .developer-info {
+            font-size: 12px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #2a5298;
+            border-bottom-color: #2a5298;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e3c72;
+        }
+
+        .btn-secondary {
+            background: #28a745;
+        }
+
+        .btn-secondary:hover {
+            background: #218838;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .card .amount {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .card.income {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .card.expense {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+        }
+
+        .card.savings {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+
+        .card.sadaqah {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        }
+
+        .transactions-list {
+            margin-top: 20px;
+        }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .transaction-item.income {
+            border-left-color: #28a745;
+        }
+
+        .transaction-item.expense {
+            border-left-color: #dc3545;
+        }
+
+        .transaction-details {
+            flex: 1;
+        }
+
+        .transaction-amount {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .transaction-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .islamic-notice {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .islamic-notice h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .islamic-notice p {
+            color: #856404;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .btn, .tabs, .transaction-actions {
+                display: none;
+            }
+        }
+
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .report-date {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+            <h1 class="title">Shariah-Compliant Financial Tracker</h1>
+            <p class="subtitle">Halal Wealth Management Following Ahlus Sunnah Principles</p>
+            <div class="developer-info">
+                Developed by Zaid Adib Ansari<br>
+                The Balanced Middle Path Academy, LLC
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="islamic-notice">
+                <h4>☪ Islamic Financial Principles</h4>
+                <p>This tracker strictly adheres to Shariah principles as understood by Ahlus Sunnah scholars. It prohibits riba (interest), gharar (uncertainty), and maysir (gambling). Focus on halal income, permissible investments, and generous sadaqah to purify your wealth and seek barakah.</p>
+            </div>
+
+            <div class="summary-cards">
+                <div class="card income">
+                    <h3>Total Income</h3>
+                    <div class="amount" id="totalIncome">$0.00</div>
+                </div>
+                <div class="card expense">
+                    <h3>Total Expenses</h3>
+                    <div class="amount" id="totalExpense">$0.00</div>
+                </div>
+                <div class="card savings">
+                    <h3>Net Savings</h3>
+                    <div class="amount" id="netSavings">$0.00</div>
+                </div>
+                <div class="card sadaqah">
+                    <h3>Sadaqah Given</h3>
+                    <div class="amount" id="totalSadaqah">$0.00</div>
+                </div>
+            </div>
+
+            <div style="text-align: right; margin-bottom: 20px;">
+                <button class="btn btn-danger" onclick="clearAllData()">🗑️ Clear All Data</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('income')">Income</button>
+                <button class="tab" onclick="switchTab('expense')">Expenses</button>
+                <button class="tab" onclick="switchTab('investment')">Investments</button>
+                <button class="tab" onclick="switchTab('zakat')">Zakat Calculator</button>
+                <button class="tab" onclick="switchTab('sadaqah')">Sadaqah</button>
+                <button class="tab" onclick="switchTab('report')">Reports</button>
+            </div>
+
+            <div id="income" class="tab-content active">
+                <h2>Add Halal Income</h2>
+                <div class="form-group">
+                    <label>Income Source</label>
+                    <input type="text" id="incomeSource" placeholder="e.g., Salary, Business, Consulting">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="incomeAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="incomeDate">
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="incomeNotes" rows="3" placeholder="Additional details..."></textarea>
+                </div>
+                <button class="btn" onclick="addIncome()">Add Income</button>
+
+                <div class="transactions-list" id="incomeList"></div>
+            </div>
+
+            <div id="expense" class="tab-content">
+                <h2>Add Expenses</h2>
+                <div class="form-group">
+                    <label>Expense Category</label>
+                    <select id="expenseCategory">
+                        <option value="Housing">Housing</option>
+                        <option value="Food">Food & Groceries</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Family">Family Support</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="expenseDesc" placeholder="Describe the expense">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="expenseAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="expenseDate">
+                </div>
+                <button class="btn" onclick="addExpense()">Add Expense</button>
+
+                <div class="transactions-list" id="expenseList"></div>
+            </div>
+
+            <div id="investment" class="tab-content">
+                <h2>Shariah-Compliant Investments</h2>
+                <div class="islamic-notice">
+                    <h4>Investment Guidelines</h4>
+                    <p>Ensure investments are halal: avoid companies dealing in alcohol, gambling, pork, conventional banking (riba), or other prohibited activities. Consult with qualified Islamic scholars for verification.</p>
+                </div>
+                <div class="form-group">
+                    <label>Investment Type</label>
+                    <select id="investmentType">
+                        <option value="Islamic Fund">Islamic Mutual Fund</option>
+                        <option value="Sukuk">Sukuk (Islamic Bonds)</option>
+                        <option value="Halal Stock">Halal Stock</option>
+                        <option value="Real Estate">Real Estate</option>
+                        <option value="Business">Business Venture</option>
+                        <option value="Gold/Silver">Gold/Silver</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Investment Name</label>
+                    <input type="text" id="investmentName" placeholder="Name of investment">
+                </div>
+                <div class="form-group">
+                    <label>Amount Invested</label>
+                    <input type="number" id="investmentAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="investmentDate">
+                </div>
+                <div class="form-group">
+                    <label>Expected Return (%)</label>
+                    <input type="number" id="investmentReturn" placeholder="0.00" step="0.01">
+                </div>
+                <button class="btn btn-secondary" onclick="addInvestment()">Record Investment</button>
+
+                <div class="transactions-list" id="investmentList"></div>
+            </div>
+
+            <div id="zakat" class="tab-content">
+                <h2>Zakat Calculator (2.5%)</h2>
+                <div class="islamic-notice">
+                    <h4>Understanding Zakat</h4>
+                    <p><strong>Nisab:</strong> The minimum amount of wealth one must possess for one lunar year before Zakat becomes obligatory. Current Nisab is approximately equivalent to 87.48 grams of gold or 612.36 grams of silver.</p>
+                    <p><strong>Zakat Rate:</strong> 2.5% of eligible wealth held for one full lunar year (Hawl).</p>
+                    <p><strong>Note:</strong> Consult with qualified Islamic scholars for specific rulings on your situation.</p>
+                </div>
+
+                <div style="background: #e7f3ff; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3>Current Nisab Thresholds (Approximate)</h3>
+                    <div class="form-group">
+                        <label>Gold Price per Gram ($)</label>
+                        <input type="number" id="goldPrice" value="65.00" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label>Silver Price per Gram ($)</label>
+                        <input type="number" id="silverPrice" value="0.85" step="0.01">
+                    </div>
+                    <button class="btn btn-small" onclick="calculateNisab()">Update Nisab</button>
+                    
+                    <div style="margin-top: 15px; padding-top: 15px; border-top: 2px solid #ccc;">
+                        <p><strong>Gold Nisab (87.48g):</strong> $<span id="goldNisab">5,686.20</span></p>
+                        <p><strong>Silver Nisab (612.36g):</strong> $<span id="silverNisab">520.51</span></p>
+                        <p style="font-size: 12px; color: #666; margin-top: 10px;">Most scholars recommend using the silver Nisab as it benefits the poor.</p>
+                    </div>
+                </div>
+
+                <h3>Calculate Your Zakatable Wealth</h3>
+                
+                <div class="form-group">
+                    <label>Cash on Hand & in Bank Accounts ($)</label>
+                    <input type="number" id="zakatCash" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Gold & Silver (Current Market Value in $)</label>
+                    <input type="number" id="zakatGold" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Business Inventory & Trade Goods ($)</label>
+                    <input type="number" id="zakatBusiness" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Stocks, Bonds & Investment Funds ($)</label>
+                    <input type="number" id="zakatStocks" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Money Owed to You (Receivable) ($)</label>
+                    <input type="number" id="zakatReceivable" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Retirement Funds (if accessible) ($)</label>
+                    <input type="number" id="zakatRetirement" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Other Zakatable Assets ($)</label>
+                    <input type="number" id="zakatOther" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <h3 style="margin-top: 30px;">Deductible Liabilities</h3>
+
+                <div class="form-group">
+                    <label>Immediate Debts & Bills Due ($)</label>
+                    <input type="number" id="zakatDebts" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <div class="form-group">
+                    <label>Taxes Owed ($)</label>
+                    <input type="number" id="zakatTaxes" placeholder="0.00" step="0.01" onchange="calculateZakat()">
+                </div>
+
+                <button class="btn" onclick="calculateZakat()">Calculate Zakat</button>
+
+                <div id="zakatResults" style="margin-top: 30px;"></div>
+            </div>
+
+            <div id="sadaqah" class="tab-content">
+                <h2>Sadaqah & Charity</h2>
+                <div class="islamic-notice">
+                    <h4>Virtues of Sadaqah</h4>
+                    <p>"The example of those who spend their wealth in the way of Allah is like a seed of grain which grows seven spikes; in each spike is a hundred grains." (Quran 2:261)</p>
+                </div>
+                <div class="form-group">
+                    <label>Charity Type</label>
+                    <select id="sadaqahType">
+                        <option value="Sadaqah">General Sadaqah</option>
+                        <option value="Zakat">Zakat</option>
+                        <option value="Zakat al-Fitr">Zakat al-Fitr</option>
+                        <option value="Fidya">Fidya</option>
+                        <option value="Kaffarah">Kaffarah</option>
+                        <option value="Waqf">Waqf (Endowment)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Recipient/Organization</label>
+                    <input type="text" id="sadaqahRecipient" placeholder="Who received the charity">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="sadaqahAmount" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="sadaqahDate">
+                </div>
+                <button class="btn btn-secondary" onclick="addSadaqah()">Record Sadaqah</button>
+
+                <div class="transactions-list" id="sadaqahList"></div>
+            </div>
+
+            <div id="report" class="tab-content">
+                <h2>Financial Reports</h2>
+                <div style="margin-bottom: 20px;">
+                    <button class="btn" onclick="generateReport()">Generate Report</button>
+                    <button class="btn btn-secondary" onclick="window.print()">Print Report</button>
+                    <button class="btn btn-secondary" onclick="downloadReport()">Download Report</button>
+                </div>
+
+                <div id="reportContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let transactions = {
+            income: [],
+            expense: [],
+            investment: [],
+            sadaqah: []
+        };
+
+        function setTodayDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('incomeDate').value = today;
+            document.getElementById('expenseDate').value = today;
+            document.getElementById('investmentDate').value = today;
+            document.getElementById('sadaqahDate').value = today;
+        }
+
+        window.onload = function() {
+            setTodayDate();
+            loadData();
+            updateSummary();
+            calculateNisab();
+        };
+
+        function switchTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const clickedTab = Array.from(tabs).find(tab => 
+                tab.textContent.toLowerCase().includes(tabName.toLowerCase()) ||
+                tab.getAttribute('onclick').includes(tabName)
+            );
+            if (clickedTab) {
+                clickedTab.classList.add('active');
+            }
+            
+            const contentDiv = document.getElementById(tabName);
+            if (contentDiv) {
+                contentDiv.classList.add('active');
+            }
+        }
+
+        function addIncome() {
+            const source = document.getElementById('incomeSource').value;
+            const amount = parseFloat(document.getElementById('incomeAmount').value);
+            const date = document.getElementById('incomeDate').value;
+            const notes = document.getElementById('incomeNotes').value;
+
+            if (!source || !amount || !date || isNaN(amount)) {
+                alert('Please fill in all required fields with valid values');
+                return;
+            }
+
+            transactions.income.push({ source, amount, date, notes, id: Date.now() });
+            saveData();
+            updateSummary();
+            displayTransactions('income');
+            clearIncomeForm();
+        }
+
+        function addExpense() {
+            const category = document.getElementById('expenseCategory').value;
+            const description = document.getElementById('expenseDesc').value;
+            const amount = parseFloat(document.getElementById('expenseAmount').value);
+            const date = document.getElementById('expenseDate').value;
+
+            if (!description || !amount || !date || isNaN(amount)) {
+                alert('Please fill in all required fields with valid values');
+                return;
+            }
+
+            transactions.expense.push({ category, description, amount, date, id: Date.now() });
+            saveData();
+            updateSummary();
+            displayTransactions('expense');
+            clearExpenseForm();
+        }
+
+        function addInvestment() {
+            const type = document.getElementById('investmentType').value;
+            const name = document.getElementById('investmentName').value;
+            const amount = parseFloat(document.getElementById('investmentAmount').value);
+            const date = document.getElementById('investmentDate').value;
+            const expectedReturn = parseFloat(document.getElementById('investmentReturn').value) || 0;
+
+            if (!name || !amount || !date || isNaN(amount)) {
+                alert('Please fill in all required fields with valid values');
+                return;
+            }
+
+            transactions.investment.push({ type, name, amount, date, expectedReturn, id: Date.now() });
+            saveData();
+            updateSummary();
+            displayTransactions('investment');
+            clearInvestmentForm();
+        }
+
+        function addSadaqah() {
+            const type = document.getElementById('sadaqahType').value;
+            const recipient = document.getElementById('sadaqahRecipient').value;
+            const amount = parseFloat(document.getElementById('sadaqahAmount').value);
+            const date = document.getElementById('sadaqahDate').value;
+
+            if (!recipient || !amount || !date || isNaN(amount)) {
+                alert('Please fill in all required fields with valid values');
+                return;
+            }
+
+            transactions.sadaqah.push({ type, recipient, amount, date, id: Date.now() });
+            saveData();
+            updateSummary();
+            displayTransactions('sadaqah');
+            clearSadaqahForm();
+        }
+
+        function deleteTransaction(type, id) {
+            if (confirm('Are you sure you want to delete this transaction?')) {
+                transactions[type] = transactions[type].filter(t => t.id !== id);
+                saveData();
+                updateSummary();
+                displayTransactions(type);
+            }
+        }
+
+        function displayTransactions(type) {
+            const list = document.getElementById(type + 'List');
+            list.innerHTML = '';
+
+            const items = transactions[type].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `transaction-item ${type}`;
+                
+                let details = '';
+                if (type === 'income') {
+                    details = `<strong>${item.source}</strong><br><small>${item.date}</small>${item.notes ? '<br><small>' + item.notes + '</small>' : ''}`;
+                } else if (type === 'expense') {
+                    details = `<strong>${item.description}</strong><br><small>${item.category} - ${item.date}</small>`;
+                } else if (type === 'investment') {
+                    details = `<strong>${item.name}</strong><br><small>${item.type} - ${item.date}</small>${item.expectedReturn ? '<br><small>Expected Return: ' + item.expectedReturn + '%</small>' : ''}`;
+                } else if (type === 'sadaqah') {
+                    details = `<strong>${item.recipient}</strong><br><small>${item.type} - ${item.date}</small>`;
+                }
+
+                div.innerHTML = `
+                    <div class="transaction-details">${details}</div>
+                    <div class="transaction-amount">$${item.amount.toFixed(2)}</div>
+                    <div class="transaction-actions">
+                        <button class="btn btn-danger btn-small" onclick="deleteTransaction('${type}', ${item.id})">Delete</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function updateSummary() {
+            const totalIncome = transactions.income.reduce((sum, t) => sum + t.amount, 0);
+            const totalExpense = transactions.expense.reduce((sum, t) => sum + t.amount, 0);
+            const totalSadaqah = transactions.sadaqah.reduce((sum, t) => sum + t.amount, 0);
+            const netSavings = totalIncome - totalExpense;
+
+            document.getElementById('totalIncome').textContent = `$${totalIncome.toFixed(2)}`;
+            document.getElementById('totalExpense').textContent = `$${totalExpense.toFixed(2)}`;
+            document.getElementById('totalSadaqah').textContent = `$${totalSadaqah.toFixed(2)}`;
+            document.getElementById('netSavings').textContent = `$${netSavings.toFixed(2)}`;
+
+            displayTransactions('income');
+            displayTransactions('expense');
+            displayTransactions('investment');
+            displayTransactions('sadaqah');
+        }
+
+        function clearIncomeForm() {
+            document.getElementById('incomeSource').value = '';
+            document.getElementById('incomeAmount').value = '';
+            document.getElementById('incomeNotes').value = '';
+            setTodayDate();
+        }
+
+        function clearExpenseForm() {
+            document.getElementById('expenseDesc').value = '';
+            document.getElementById('expenseAmount').value = '';
+            setTodayDate();
+        }
+
+        function clearInvestmentForm() {
+            document.getElementById('investmentName').value = '';
+            document.getElementById('investmentAmount').value = '';
+            document.getElementById('investmentReturn').value = '';
+            setTodayDate();
+        }
+
+        function clearSadaqahForm() {
+            document.getElementById('sadaqahRecipient').value = '';
+            document.getElementById('sadaqahAmount').value = '';
+            setTodayDate();
+        }
+
+        function saveData() {
+            localStorage.setItem('shariahFinanceData', JSON.stringify(transactions));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('shariahFinanceData');
+            if (saved) {
+                transactions = JSON.parse(saved);
+            }
+        }
+
+        function generateReport() {
+            const totalIncome = transactions.income.reduce((sum, t) => sum + t.amount, 0);
+            const totalExpense = transactions.expense.reduce((sum, t) => sum + t.amount, 0);
+            const totalInvestment = transactions.investment.reduce((sum, t) => sum + t.amount, 0);
+            const totalSadaqah = transactions.sadaqah.reduce((sum, t) => sum + t.amount, 0);
+            const netSavings = totalIncome - totalExpense;
+            const savingsRate = totalIncome > 0 ? ((netSavings / totalIncome) * 100).toFixed(1) : 0;
+            const sadaqahRate = totalIncome > 0 ? ((totalSadaqah / totalIncome) * 100).toFixed(1) : 0;
+
+            const expenseByCategory = {};
+            transactions.expense.forEach(e => {
+                expenseByCategory[e.category] = (expenseByCategory[e.category] || 0) + e.amount;
+            });
+
+            let categoryBreakdown = '<h3>Expense Breakdown by Category</h3><ul>';
+            for (let cat in expenseByCategory) {
+                categoryBreakdown += `<li><strong>${cat}:</strong> ${expenseByCategory[cat].toFixed(2)}</li>`;
+            }
+            categoryBreakdown += '</ul>';
+
+            const report = `
+                <div class="report-header">
+                    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+                    <h2>Shariah-Compliant Financial Report</h2>
+                    <div class="report-date">Generated on ${new Date().toLocaleDateString()}</div>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <h3>Summary</h3>
+                    <p><strong>Total Income:</strong> ${totalIncome.toFixed(2)}</p>
+                    <p><strong>Total Expenses:</strong> ${totalExpense.toFixed(2)}</p>
+                    <p><strong>Net Savings:</strong> ${netSavings.toFixed(2)} (${savingsRate}% of income)</p>
+                    <p><strong>Total Investments:</strong> ${totalInvestment.toFixed(2)}</p>
+                    <p><strong>Total Sadaqah:</strong> ${totalSadaqah.toFixed(2)} (${sadaqahRate}% of income)</p>
+                </div>
+
+                ${categoryBreakdown}
+
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <h4>Islamic Financial Insights</h4>
+                    <p>May Allah grant barakah in your wealth. Continue to purify your income through sadaqah and ensure all earnings and investments remain halal according to Ahlus Sunnah principles.</p>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e0e0e0; text-align: center; font-size: 12px; color: #666;">
+                    <p>Developed by Zaid Adib Ansari | The Balanced Middle Path Academy, LLC</p>
+                </div>
+            `;
+
+            document.getElementById('reportContent').innerHTML = report;
+        }
+
+        function downloadReport() {
+            generateReport();
+            const content = document.getElementById('reportContent').innerHTML;
+            const fullHTML = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Shariah Financial Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .bismillah { font-size: 24px; text-align: center; margin-bottom: 20px; direction: rtl; font-family: 'Times New Roman', serif; }
+        h2, h3, h4 { color: #2a5298; }
+        .report-date { text-align: center; color: #666; margin-bottom: 30px; }
+        p { margin-bottom: 10px; }
+        ul { margin-left: 20px; }
+        li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>${content}</body>
+</html>`;
+
+            try {
+                const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                const fileName = `Shariah_Financial_Report_${new Date().toISOString().split('T')[0]}.html`;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 100);
+                alert('Report downloaded successfully as: ' + fileName);
+            } catch (error) {
+                alert('Download failed. Please try using the Print function instead and save as PDF.');
+                console.error('Download error:', error);
+            }
+        }
+
+        function calculateNisab() {
+            const goldPrice = parseFloat(document.getElementById('goldPrice').value) || 65;
+            const silverPrice = parseFloat(document.getElementById('silverPrice').value) || 0.85;
+            
+            const goldNisab = (87.48 * goldPrice).toFixed(2);
+            const silverNisab = (612.36 * silverPrice).toFixed(2);
+            
+            document.getElementById('goldNisab').textContent = goldNisab;
+            document.getElementById('silverNisab').textContent = silverNisab;
+        }
+
+        function calculateZakat() {
+            const cash = parseFloat(document.getElementById('zakatCash').value) || 0;
+            const gold = parseFloat(document.getElementById('zakatGold').value) || 0;
+            const business = parseFloat(document.getElementById('zakatBusiness').value) || 0;
+            const stocks = parseFloat(document.getElementById('zakatStocks').value) || 0;
+            const receivable = parseFloat(document.getElementById('zakatReceivable').value) || 0;
+            const retirement = parseFloat(document.getElementById('zakatRetirement').value) || 0;
+            const other = parseFloat(document.getElementById('zakatOther').value) || 0;
+            
+            const debts = parseFloat(document.getElementById('zakatDebts').value) || 0;
+            const taxes = parseFloat(document.getElementById('zakatTaxes').value) || 0;
+            
+            const totalAssets = cash + gold + business + stocks + receivable + retirement + other;
+            const totalLiabilities = debts + taxes;
+            const netZakatableWealth = totalAssets - totalLiabilities;
+            
+            const silverNisab = parseFloat(document.getElementById('silverNisab').textContent);
+            const goldNisab = parseFloat(document.getElementById('goldNisab').textContent);
+            
+            const zakatDue = netZakatableWealth * 0.025;
+            
+            let resultsHTML = `
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="color: white; margin-bottom: 15px;">Zakat Calculation Results</h3>
+                    <div style="font-size: 18px; margin-bottom: 10px;">
+                        <strong>Total Zakatable Assets:</strong> ${totalAssets.toFixed(2)}
+                    </div>
+                    <div style="font-size: 18px; margin-bottom: 10px;">
+                        <strong>Total Liabilities:</strong> -${totalLiabilities.toFixed(2)}
+                    </div>
+                    <div style="font-size: 22px; margin-bottom: 15px; padding-top: 15px; border-top: 2px solid rgba(255,255,255,0.3);">
+                        <strong>Net Zakatable Wealth:</strong> ${netZakatableWealth.toFixed(2)}
+                    </div>
+            `;
+            
+            if (netZakatableWealth >= silverNisab) {
+                resultsHTML += `
+                    <div style="font-size: 28px; font-weight: bold; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 8px; margin-top: 15px;">
+                        ZAKAT DUE: ${zakatDue.toFixed(2)}
+                    </div>
+                    <p style="margin-top: 15px; font-size: 14px;">Your wealth has reached Nisab. Zakat is obligatory at 2.5% if held for one lunar year (Hawl).</p>
+                `;
+            } else {
+                resultsHTML += `
+                    <div style="font-size: 20px; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 8px; margin-top: 15px;">
+                        No Zakat Due - Below Nisab Threshold
+                    </div>
+                    <p style="margin-top: 15px; font-size: 14px;">Your wealth is below the Nisab threshold of ${silverNisab} (silver). Zakat is not obligatory, but voluntary Sadaqah is encouraged.</p>
+                `;
+            }
+            
+            resultsHTML += `</div>`;
+            
+            resultsHTML += `
+                <div class="islamic-notice">
+                    <h4>Nisab Status</h4>
+                    <p><strong>Silver Nisab:</strong> ${silverNisab} ${netZakatableWealth >= silverNisab ? '✓ Reached' : '✗ Not Reached'}</p>
+                    <p><strong>Gold Nisab:</strong> ${goldNisab} ${netZakatableWealth >= goldNisab ? '✓ Reached' : '✗ Not Reached'}</p>
+                    <p style="margin-top: 10px; font-size: 13px;">Most scholars recommend using the silver Nisab as it is lower and benefits more recipients.</p>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <h4>Asset Breakdown</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        ${cash > 0 ? `<li>Cash: ${cash.toFixed(2)}</li>` : ''}
+                        ${gold > 0 ? `<li>Gold & Silver: ${gold.toFixed(2)}</li>` : ''}
+                        ${business > 0 ? `<li>Business Assets: ${business.toFixed(2)}</li>` : ''}
+                        ${stocks > 0 ? `<li>Stocks & Investments: ${stocks.toFixed(2)}</li>` : ''}
+                        ${receivable > 0 ? `<li>Receivables: ${receivable.toFixed(2)}</li>` : ''}
+                        ${retirement > 0 ? `<li>Retirement Funds: ${retirement.toFixed(2)}</li>` : ''}
+                        ${other > 0 ? `<li>Other Assets: ${other.toFixed(2)}</li>` : ''}
+                    </ul>
+                </div>
+                
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <h4>Important Reminders</h4>
+                    <p style="font-size: 14px; line-height: 1.6;">
+                        ✓ Zakat is due on wealth held for one complete lunar year (Hawl)<br>
+                        ✓ Personal residence and items for personal use are not subject to Zakat<br>
+                        ✓ Consult a qualified Islamic scholar for specific questions about your situation<br>
+                        ✓ Zakat must be paid to the eight categories mentioned in Quran 9:60<br>
+                        ✓ This calculator provides estimates - please verify with a scholar
+                    </p>
+                </div>
+            `;
+            
+            if (netZakatableWealth >= silverNisab && zakatDue > 0) {
+                resultsHTML += `
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="btn btn-secondary" onclick="recordZakatPayment(${zakatDue.toFixed(2)})">Record This Zakat Payment</button>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('zakatResults').innerHTML = resultsHTML;
+        }
+
+        function recordZakatPayment(amount) {
+            document.getElementById('sadaqahType').value = 'Zakat';
+            document.getElementById('sadaqahAmount').value = amount;
+            document.getElementById('sadaqahRecipient').value = 'Annual Zakat Payment';
+            
+            switchTab('sadaqah');
+            
+            alert(`Zakat amount of ${amount} has been pre-filled in the Sadaqah form. Please complete the recipient information and save.`);
+        }
+
+        function clearAllData() {
+            if (!confirm("⚠️ WARNING: Delete ALL financial data? This CANNOT be undone!")) {
+                alert('Cancelled. Your data is safe.');
+                return;
+            }
+            
+            if (!confirm("FINAL WARNING: Click OK to DELETE everything, or Cancel to keep your data.")) {
+                alert('Cancelled. Your data is safe.');
+                return;
+            }
+            
+            const userInput = prompt("Type DELETE (capital letters) to confirm:");
+            
+            if (userInput !== "DELETE") {
+                if (userInput !== null) {
+                    alert('Wrong text entered. Cancelled. Your data is safe.');
+                } else {
+                    alert('Cancelled. Your data is safe.');
+                }
+                return;
+            }
+            
+            // CLEAR EVERYTHING
+            transactions.income = [];
+            transactions.expense = [];
+            transactions.investment = [];
+            transactions.sadaqah = [];
+            
+            localStorage.clear();
+            
+            // Force update summary cards
+            document.getElementById('totalIncome').innerHTML = '$0.00';
+            document.getElementById('totalExpense').innerHTML = '$0.00';
+            document.getElementById('totalSadaqah').innerHTML = '$0.00';
+            document.getElementById('netSavings').innerHTML = '$0.00';
+            
+            // Clear lists
+            document.getElementById('incomeList').innerHTML = '';
+            document.getElementById('expenseList').innerHTML = '';
+            document.getElementById('investmentList').innerHTML = '';
+            document.getElementById('sadaqahList').innerHTML = '';
+            
+            // Reset forms
+            document.getElementById('incomeSource').value = '';
+            document.getElementById('incomeAmount').value = '';
+            document.getElementById('incomeNotes').value = '';
+            document.getElementById('expenseCategory').selectedIndex = 0;
+            document.getElementById('expenseDesc').value = '';
+            document.getElementById('expenseAmount').value = '';
+            document.getElementById('investmentType').selectedIndex = 0;
+            document.getElementById('investmentName').value = '';
+            document.getElementById('investmentAmount').value = '';
+            document.getElementById('investmentReturn').value = '';
+            document.getElementById('sadaqahType').selectedIndex = 0;
+            document.getElementById('sadaqahRecipient').value = '';
+            document.getElementById('sadaqahAmount').value = '';
+            
+            // Reset Zakat
+            document.getElementById('goldPrice').value = '65.00';
+            document.getElementById('silverPrice').value = '0.85';
+            document.getElementById('zakatCash').value = '';
+            document.getElementById('zakatGold').value = '';
+            document.getElementById('zakatBusiness').value = '';
+            document.getElementById('zakatStocks').value = '';
+            document.getElementById('zakatReceivable').value = '';
+            document.getElementById('zakatRetirement').value = '';
+            document.getElementById('zakatOther').value = '';
+            document.getElementById('zakatDebts').value = '';
+            document.getElementById('zakatTaxes').value = '';
+            document.getElementById('zakatResults').innerHTML = '';
+            
+            setTodayDate();
+            calculateNisab();
+            document.getElementById('reportContent').innerHTML = '';
+            switchTab('income');
+            
+            alert('✓ All data cleared successfully!\n\nBismillah - Start fresh with your financial tracking.');
+        }
+    </script>
+</body>
+</html>
